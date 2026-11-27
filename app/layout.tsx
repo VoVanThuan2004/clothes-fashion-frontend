@@ -1,20 +1,23 @@
 import type { Metadata } from "next";
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
 import "./globals.css";
+import MainLayout from "@/components/layout/MainLayout";
+import { QueryProvider } from "@/providers/QueryProvider";
 
 export const metadata: Metadata = {
   title: "VT Shop | Streetwear hiện đại",
-  description: "VT Shop - thời trang streetwear năng động cho phong cách riêng.",
+  description:
+    "VT Shop - thời trang streetwear năng động cho phong cách riêng.",
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="vi">
       <body className="min-h-screen bg-canvas antialiased">
-        <Header />
-        {children}
-        <Footer />
+        <QueryProvider>
+          <MainLayout>{children}</MainLayout>
+        </QueryProvider>
       </body>
     </html>
   );

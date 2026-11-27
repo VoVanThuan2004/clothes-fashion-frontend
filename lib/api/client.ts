@@ -34,6 +34,14 @@ function isRefreshRequest(url?: string) {
   return url?.replace(/^https?:\/\/[^/]+/, "").endsWith(refreshPath) ?? false;
 }
 
+function isLoginRequest(url?: string) {
+  return url?.replace(/^https?:\/\/[^/]+/, "").endsWith("/auth/login") ?? false;
+}
+
+function isLogoutRequest(url?: string) {
+  return url?.replace(/^https?:\/\/[^/]+/, "").endsWith("/auth/logout") ?? false;
+}
+
 function getRequestHeaders(config: AxiosRequestConfig) {
   if (config.headers instanceof AxiosHeaders) {
     return config.headers;
@@ -94,7 +102,9 @@ apiClient.interceptors.response.use(
       error.response?.status !== 401 ||
       !originalRequest ||
       originalRequest._retry ||
-      isRefreshRequest(originalRequest.url)
+      isRefreshRequest(originalRequest.url) ||
+      isLoginRequest(originalRequest.url) ||
+      isLogoutRequest(originalRequest.url)
     ) {
       return Promise.reject(error);
     }
