@@ -4,8 +4,8 @@ import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { useAuthStore } from "@/stores/auth-store";
 
 const navItems = [
-  ["Trang chủ", "#top"],
-  ["Sản phẩm", "#products"],
+  ["Trang chủ", "/"],
+  ["Sản phẩm", "/products"],
   ["Bộ sưu tập", "#collections"],
   ["Tra cứu đơn hàng", "#tracking"],
 ];
@@ -145,6 +145,7 @@ export function Header({ setIsLoginOpen, onLogout }: HeaderProps) {
                   <div className="border-b border-black/10 px-3 py-2"><p className="truncate font-display text-sm font-bold">{user.fullName}</p><p className="text-xs text-text-muted">Tài khoản VT Shop</p></div>
                   <a role="menuitem" href="#profile" onClick={() => setIsUserMenuOpen(false)} className="mt-1 block rounded-control px-3 py-2.5 text-sm transition hover:bg-primary/20">Xem hồ sơ</a>
                   <a role="menuitem" href="#orders" onClick={() => setIsUserMenuOpen(false)} className="block rounded-control px-3 py-2.5 text-sm transition hover:bg-primary/20">Xem lịch sử đơn hàng</a>
+                  <a role="menuitem" href="/wish-lists" onClick={() => setIsUserMenuOpen(false)} className="block rounded-control px-3 py-2.5 text-sm transition hover:bg-primary/20">Xem danh sách yêu thích</a>
                   <button role="menuitem" type="button" onClick={handleLogout} className="w-full rounded-control px-3 py-2.5 text-left text-sm text-red-700 transition hover:bg-red-50">Đăng xuất</button>
                 </div>
               )}
