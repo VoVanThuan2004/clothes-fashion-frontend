@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import MainLayout from "@/components/layout/MainLayout";
 import { QueryProvider } from "@/providers/QueryProvider";
+import { AntdProvider } from "@/providers/AntdProvider";
+import { NotificationHost } from "@/providers/NotificationHost";
 
 export const metadata: Metadata = {
   title: "VT Shop | Streetwear hiện đại",
@@ -15,9 +16,10 @@ export default function RootLayout({
   return (
     <html lang="vi">
       <body className="min-h-screen bg-canvas antialiased">
-        <QueryProvider>
-          <MainLayout>{children}</MainLayout>
-        </QueryProvider>
+        <AntdProvider>
+          <NotificationHost />
+          <QueryProvider>{children}</QueryProvider>
+        </AntdProvider>
       </body>
     </html>
   );

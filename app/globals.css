@@ -10,6 +10,17 @@
   --border: #d2c5ad;
   --primary: #ffc93c;
   --primary-dark: #775a00;
+  --admin-bg-page: #eef2f3;
+  --admin-bg-outer: #9aaac0;
+  --admin-bg-sidebar: #ffffff;
+  --admin-bg-card: #ffffff;
+  --admin-primary: #8499ff;
+  --admin-primary-soft: #eef1ff;
+  --admin-text-main: #111827;
+  --admin-text-muted: #6b7280;
+  --admin-border: #e5e7eb;
+  --admin-danger: #ef4444;
+  --admin-row-hover: #f7f9fa;
   --font-inter: "Inter", Arial, sans-serif;
   --font-jakarta: "Plus Jakarta Sans", Arial, sans-serif;
 }
@@ -23,6 +34,17 @@
   --color-border: var(--border);
   --color-primary: var(--primary);
   --color-primary-dark: var(--primary-dark);
+  --color-admin-page: var(--admin-bg-page);
+  --color-admin-outer: var(--admin-bg-outer);
+  --color-admin-sidebar: var(--admin-bg-sidebar);
+  --color-admin-card: var(--admin-bg-card);
+  --color-admin-primary: var(--admin-primary);
+  --color-admin-primary-soft: var(--admin-primary-soft);
+  --color-admin-main: var(--admin-text-main);
+  --color-admin-muted: var(--admin-text-muted);
+  --color-admin-border: var(--admin-border);
+  --color-admin-danger: var(--admin-danger);
+  --color-admin-row-hover: var(--admin-row-hover);
   --font-sans: var(--font-inter);
   --font-display: var(--font-jakarta);
   --radius-control: 0.75rem;
