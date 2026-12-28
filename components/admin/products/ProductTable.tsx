@@ -38,6 +38,8 @@ type ProductTableProps = {
   onSort: (key: ProductSortBy) => void;
   onPageChange: (page: number) => void;
   onEdit: (product: Product) => void;
+  onOpenMedia: (product: Product) => void;
+  onOpenOptions: (product: Product) => void;
   onDelete: (product: Product) => void;
   onToggleActive: (product: Product) => void;
 };
@@ -82,6 +84,8 @@ export function ProductTable({
   onSort,
   onPageChange,
   onEdit,
+  onOpenMedia,
+  onOpenOptions,
   onDelete,
   onToggleActive,
 }: ProductTableProps) {
@@ -176,19 +180,19 @@ export function ProductTable({
       width: 124,
       align: "right",
       hideBelow: "xl",
-      cell: () => (
+      cell: (product) => (
         <div className="flex items-center justify-end gap-1">
           <TableIconButton
-            label="Media sắp ra mắt"
-            title="Media (sắp ra mắt)"
-            disabled
+            label={`Quản lý media ${product.name}`}
+            title="Quản lý media"
+            onClick={() => onOpenMedia(product)}
           >
             <Images className="h-4 w-4" />
           </TableIconButton>
           <TableIconButton
-            label="Options sắp ra mắt"
-            title="Options (sắp ra mắt)"
-            disabled
+            label={`Quản lý options ${product.name}`}
+            title="Quản lý options"
+            onClick={() => onOpenOptions(product)}
           >
             <SlidersHorizontal className="h-4 w-4" />
           </TableIconButton>

@@ -29,7 +29,11 @@ export function AdminHeader({ onMenuClick, fullName, avatar }: AdminHeaderProps)
     setToday(new Intl.DateTimeFormat("vi-VN", { dateStyle: "full" }).format(new Date()));
   }, []);
 
-  const title = pageTitles[pathname] || "Admin";
+  const title = pathname.includes("/options")
+    ? "Options sản phẩm"
+    : pathname.startsWith("/admin/products/")
+      ? "Media sản phẩm"
+    : pageTitles[pathname] || "Admin";
   const userInitials = fullName.split(" ").filter(Boolean).slice(-2).map((part) => part[0]).join("").toUpperCase() || "AD";
 
   return (

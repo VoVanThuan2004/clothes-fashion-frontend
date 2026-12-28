@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Package, Plus, Search } from "lucide-react";
 import type {
@@ -37,6 +38,7 @@ function errorMessage(error: unknown) {
 }
 
 export default function ProductsPage() {
+  const router = useRouter();
   const queryClient = useQueryClient();
   const [formState, setFormState] = useState<FormState>(null);
   const [formError, setFormError] = useState("");
@@ -428,6 +430,12 @@ export default function ProductsPage() {
           onSort={handleSort}
           onPageChange={setPage}
           onEdit={openEdit}
+          onOpenMedia={(product) =>
+            router.push(`/admin/products/${product.productId}/media`)
+          }
+          onOpenOptions={(product) =>
+            router.push(`/admin/products/${product.productId}/options`)
+          }
           onDelete={setDeleteTarget}
           onToggleActive={(product) => void handleToggleActive(product)}
         />
