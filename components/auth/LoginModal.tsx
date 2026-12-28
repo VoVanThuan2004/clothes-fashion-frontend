@@ -1,5 +1,6 @@
 "use client";
 
+import { Eye, EyeOff } from "lucide-react";
 import { FormEvent, useEffect, useState } from "react";
 
 export type LoginFormValues = {
@@ -50,6 +51,7 @@ export function LoginModal({ open, onClose, onSubmit }: LoginModalProps) {
   const [errors, setErrors] = useState<Partial<LoginFormValues>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [showPassword, setShowPassword] = useState(false);
 
   useEffect(() => {
     if (!open) return;
@@ -90,7 +92,9 @@ export function LoginModal({ open, onClose, onSubmit }: LoginModalProps) {
     try {
       await onSubmit?.({ email: email.trim(), password });
     } catch (error) {
-      setSubmitError(error instanceof Error ? error.message : "Đăng nhập thất bại.");
+      setSubmitError(
+        error instanceof Error ? error.message : "Đăng nhập thất bại.",
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -174,20 +178,37 @@ export function LoginModal({ open, onClose, onSubmit }: LoginModalProps) {
                 Mật khẩu
               </label>
             </div>
-            <input
-              id="login-password"
-              name="password"
-              type="password"
-              autoComplete="current-password"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              placeholder="Nhập mật khẩu"
-              aria-invalid={Boolean(errors.password)}
-              aria-describedby={
-                errors.password ? "login-password-error" : undefined
-              }
-              className="w-full rounded-control border border-black/15 bg-surface px-4 py-3 text-sm transition placeholder:text-text-muted/60 focus:border-ink focus:outline-none focus:ring-4 focus:ring-primary/40"
-            />
+
+            <div className="relative">
+              <input
+                id="login-password"
+                name="password"
+                type={showPassword ? "text" : "password"}
+                autoComplete="current-password"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                placeholder="Nhập mật khẩu"
+                aria-invalid={Boolean(errors.password)}
+                aria-describedby={
+                  errors.password ? "login-password-error" : undefined
+                }
+                className="w-full rounded-control border border-black/15 bg-surface py-3 pl-4 pr-12 text-sm transition placeholder:text-text-muted/60 focus:border-ink focus:outline-none focus:ring-4 focus:ring-primary/40"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
+                aria-controls="login-password"
+                className="absolute inset-y-0 right-0 flex w-12 items-center justify-center rounded-control text-text-muted transition hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+              >
+                {showPassword ? (
+                  <EyeOff className="size-5" aria-hidden="true" />
+                ) : (
+                  <Eye className="size-5" aria-hidden="true" />
+                )}
+              </button>
+            </div>
+
             {errors.password && (
               <p
                 id="login-password-error"
@@ -207,7 +228,14 @@ export function LoginModal({ open, onClose, onSubmit }: LoginModalProps) {
             </a>
           </div>
 
-          {submitError && <p role="alert" className="rounded-control bg-red-50 px-3 py-2 text-sm font-medium text-red-700">{submitError}</p>}
+          {submitError && (
+            <p
+              role="alert"
+              className="rounded-control bg-red-50 px-3 py-2 text-sm font-medium text-red-700"
+            >
+              {submitError}
+            </p>
+          )}
 
           <button
             type="submit"
