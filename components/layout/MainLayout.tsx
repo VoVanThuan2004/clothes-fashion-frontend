@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { LoginModal } from "../auth/LoginModal";
+import { LoginModalProvider } from "../auth/LoginModalContext";
 import { useLogin } from "@/hooks/useLogin";
 import { useFetchUserProfile } from "@/hooks/useFetchUserProfile";
 import { useLogout } from "@/hooks/useLogout";
@@ -22,6 +23,8 @@ export default function MainLayout({
     setIsLoginOpen(false);
   };
 
+  const openLogin = useCallback(() => setIsLoginOpen(true), []);
+
   const handleLogout = async () => {
     try {
       await logoutMutation.mutateAsync();
@@ -31,7 +34,7 @@ export default function MainLayout({
   };
 
   return (
-    <>
+    <LoginModalProvider onOpen={openLogin}>
       <Header setIsLoginOpen={setIsLoginOpen} onLogout={handleLogout} />
       {children}
       <Footer />
@@ -41,6 +44,6 @@ export default function MainLayout({
         onClose={() => setIsLoginOpen(false)}
         onSubmit={handleLogin}
       />
-    </>
+    </LoginModalProvider>
   );
 }
