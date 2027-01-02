@@ -436,6 +436,9 @@ export default function ProductsPage() {
           onOpenOptions={(product) =>
             router.push(`/admin/products/${product.productId}/options`)
           }
+          onOpenVariants={(product) =>
+            router.push(`/admin/products/${product.productId}/variants`)
+          }
           onDelete={setDeleteTarget}
           onToggleActive={(product) => void handleToggleActive(product)}
         />

@@ -40,6 +40,7 @@ type ProductTableProps = {
   onEdit: (product: Product) => void;
   onOpenMedia: (product: Product) => void;
   onOpenOptions: (product: Product) => void;
+  onOpenVariants: (product: Product) => void;
   onDelete: (product: Product) => void;
   onToggleActive: (product: Product) => void;
 };
@@ -86,6 +87,7 @@ export function ProductTable({
   onEdit,
   onOpenMedia,
   onOpenOptions,
+  onOpenVariants,
   onDelete,
   onToggleActive,
 }: ProductTableProps) {
@@ -197,9 +199,9 @@ export function ProductTable({
             <SlidersHorizontal className="h-4 w-4" />
           </TableIconButton>
           <TableIconButton
-            label="Variants sắp ra mắt"
-            title="Variants (sắp ra mắt)"
-            disabled
+            label={`Quản lý variants ${product.name}`}
+            title="Quản lý variants"
+            onClick={() => onOpenVariants(product)}
           >
             <Layers className="h-4 w-4" />
           </TableIconButton>

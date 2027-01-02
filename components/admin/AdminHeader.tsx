@@ -31,6 +31,8 @@ export function AdminHeader({ onMenuClick, fullName, avatar }: AdminHeaderProps)
 
   const title = pathname.includes("/options")
     ? "Options sản phẩm"
+    : pathname.includes("/variants")
+      ? "Variants sản phẩm"
     : pathname.startsWith("/admin/products/")
       ? "Media sản phẩm"
     : pageTitles[pathname] || "Admin";
