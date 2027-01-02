@@ -2,6 +2,7 @@
 
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { useAuthStore } from "@/stores/auth-store";
+import { useCartTotalItems } from "@/hooks/useCartTotalItems";
 
 const navItems = [
   ["Trang chủ", "/"],
@@ -64,6 +65,7 @@ export function Header({ setIsLoginOpen, onLogout }: HeaderProps) {
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const user = useAuthStore((state) => state.user);
   const isLoggedIn = user?.isLoggedIn === true;
+  const cartCount = useCartTotalItems();
 
   useEffect(() => {
     if (!isUserMenuOpen) return;
@@ -158,14 +160,16 @@ export function Header({ setIsLoginOpen, onLogout }: HeaderProps) {
             </div>
           )}
           <a
-            aria-label="Giỏ hàng"
-            href="#cart"
+            aria-label={`Giỏ hàng, ${cartCount} sản phẩm`}
+            href="/cart"
             className="relative grid h-10 w-10 place-items-center rounded-full transition hover:bg-primary/20"
           >
             <Icon name="bag" />
-            <span className="absolute right-0.5 top-0.5 grid h-5 w-5 place-items-center rounded-full border-2 border-surface bg-primary font-display text-[10px] font-extrabold">
-              3
-            </span>
+            {cartCount > 0 && (
+              <span className="absolute right-0.5 top-0.5 grid min-w-5 place-items-center rounded-full border-2 border-surface bg-primary px-1 font-display text-[10px] font-extrabold">
+                {cartCount > 99 ? "99+" : cartCount}
+              </span>
+            )}
           </a>
           <button
             aria-label={isOpen ? "Đóng menu" : "Mở menu"}
